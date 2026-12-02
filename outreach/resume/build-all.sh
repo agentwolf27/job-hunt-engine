@@ -32,7 +32,7 @@ for n in "${keys[@]}"; do
   pdf=$(python3 "$GEN" --pdf-path "$n" 2>&1); rc=$?
   if [ $rc -ne 0 ]; then echo "  $pdf"; fail "$n" "spec"; continue; fi
 
-  out=$(node output/render-own-format.mjs "$html" "$pdf" 2>&1); rc=$?
+  out=$(CAREER_OPS_DIR="$PWD" node "$HERE/render.mjs" "$html" "$pdf" 2>&1); rc=$?
   echo "$out"
   pages=$(pdfinfo "$pdf" 2>/dev/null | awk '/^Pages:/ {print $2}')
   lint=$(echo "$out" | grep -c "lint:")

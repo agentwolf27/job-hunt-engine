@@ -1,0 +1,39 @@
+{
+  "doc_title": "Jane Doe Resume",
+  "html_prefix": "cv-jane-doe-",
+  "pdf_prefix": "Jane_Doe_Resume_",
+  "header_html": "<h1>Jane Doe</h1>\n<p class=\"contact\">Springfield | 555-0100 | jane@example.com | <a href=\"https://example.com\">example.com</a></p>",
+  "education": {
+    "school": "Example State University",
+    "degree": "B.S. Computer Science",
+    "date": "May 2025",
+    "variants": { "general": "Coursework: databases, operating systems, machine learning" }
+  },
+  "jobs": [
+    {
+      "id": "acme",
+      "company": "Acme",
+      "title": "Software Engineer",
+      "dates": "Jun 2025 – Present",
+      "bullets": {
+        "api": "Built a billing API in Python that served 12 internal teams",
+        "llm": "Wrote a support search tool in Python and PostgreSQL that answered 40 questions a day",
+        "long": "Built a reporting pipeline in Python that read order files from three warehouses, checked every row against the product list, wrote the clean rows to PostgreSQL, sent the rejected rows back to the warehouse that owned them, and kept a log of each run so that the finance team could trace any number in the monthly report to its source file"
+      }
+    }
+  ],
+  "projects": [
+    {
+      "id": "tracker",
+      "title": "Reading Tracker",
+      "tech": "TypeScript, SQLite",
+      "date": "2025",
+      "link": "example.com/tracker",
+      "href": "https://example.com/tracker",
+      "bullets": { "sync": "Built a reading list app in TypeScript that syncs between two devices" }
+    }
+  ],
+  "skills_presets": {
+    "general": [["Languages", "Python, TypeScript, SQL"], ["Tools", "PostgreSQL, SQLite, Docker"]]
+  }
+}

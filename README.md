@@ -45,7 +45,7 @@ scripts/page/                   the private tracker page: snapshot, render, queu
 scripts/audit.mjs               the 07:00 outside audit
 scripts/apply/packet.mjs        apply packet for one tracker row
 .claude/skills/apply/           the /apply skill (fills a form, stops before Submit)
-outreach/resume/                resume builder and gates (reads your private pool and specs)
+outreach/resume/                resume builder, PDF renderer and gates (reads your private pool and specs)
 outreach/queue.mjs              optional warm-intro list (never sends)
 scripts/launchd/                launchd templates, installed by scripts/install-schedule.sh
 ```
@@ -67,6 +67,7 @@ Requirements: macOS (launchd), Node 22+, Python 3.11+ with [uv](https://docs.ast
    npm --prefix career-ops install
    npm --prefix career-ops run doctor
    ```
+   The install also fetches Playwright's Chromium, which the resume renderer uses.
 2. **Link the plugins into career-ops** and, if you want Firecrawl, put `FIRECRAWL_API_KEY` in
    `career-ops/.env` (free tier):
    ```bash
@@ -80,8 +81,9 @@ Requirements: macOS (launchd), Node 22+, Python 3.11+ with [uv](https://docs.ast
    `uv run scripts/check_portals.py`.
 4. **Write your bullet pool and resume specs** in `outreach/state/resume/pool.json` and
    `outreach/state/specs/<key>.json` (see the docstring at the top of `outreach/resume/build_resume.py`
-   for the format). Bullet IDs are `<owner>.<name>`, for example `acme.llm`. Every bullet should be
-   one you have checked is true; the morning session can only choose among them.
+   for the commands, and `outreach/test/fixtures/resume/` for a made-up pool and spec to copy). Bullet IDs
+   are `<owner>.<name>`, for example `acme.llm`. Every bullet should be one you have checked is true; the
+   morning session can only choose among them. Build and gate every spec with `outreach/resume/build-all.sh`.
 5. **Tune the knock-out rules** in `scripts/morning/knockout.mjs` to your situation (graduation month,
    which rules apply), and the fit criteria in `scripts/morning/SESSION.md`.
 6. **Install the schedule**: `scripts/install-schedule.sh` fills in this repo's path and your PATH and
@@ -106,14 +108,13 @@ for f in scripts/test/*.test.mjs outreach/test/*.test.mjs integrations/*/test/*.
 node scripts/check-injection-trap.mjs --offline
 ```
 
-The tests use fixtures and need neither career-ops nor any private data, except
-`outreach/test/resume-gates.test.mjs`, which skips unless your bullet pool is in `outreach/state/`.
+The tests use fixtures and need neither career-ops nor any private data, with two exceptions:
+`outreach/test/resume-gates.test.mjs` skips unless your bullet pool is in `outreach/state/`, and the
+tests in `outreach/test/render.test.mjs` that draw a PDF skip unless career-ops is installed with its
+Chromium and `pdfinfo` is on your PATH.
 
 ## Known limits
 
-- `outreach/resume/build-all.sh` renders PDFs with `career-ops/output/render-own-format.mjs`, a renderer
-  for a custom one-page layout that is not part of upstream career-ops and is not included here.
-  Supply your own renderer at that path (HTML in, PDF out) or adapt the script to career-ops' own PDF mode.
 - macOS only (launchd, `caffeinate`, `plutil`). The tracker page needs Claude Artifacts.
 - Automating a personal LinkedIn account breaks LinkedIn's terms; the outreach list here only drafts.
 
