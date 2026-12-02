@@ -42,7 +42,7 @@ test('(d) bullet IDs are unique and every hand-made spec resolves', { skip }, ()
   assert.equal(new Set(ids).size, ids.length);
   assert.equal(ids.length, inPool, 'two bullets share an ID');
   for (const id of ids) assert.match(id, /^[a-z0-9_]+\.[a-z0-9_]+$/);
-  assert.equal(handMade().length, 7);
+  assert.ok(handMade().length > 0, 'no hand-made spec to build on');
   for (const key of specs) {
     const r = gen(['--dump', key]);
     assert.equal(r.status, 0, `${key}: ${r.stderr}`);

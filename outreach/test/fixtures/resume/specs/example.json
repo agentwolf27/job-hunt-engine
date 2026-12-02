@@ -1,0 +1,13 @@
+{
+  "key": "example",
+  "company": "Example Co",
+  "role": "Software Engineer",
+  "url": "https://example.com/job",
+  "pdf_name": "Example",
+  "hand_made": true,
+  "order": ["education", "experience", "projects", "skills"],
+  "education": "general",
+  "skills": "general",
+  "experience": [{ "job": "acme", "bullets": ["acme.api", "acme.llm"] }],
+  "projects": [{ "project": "tracker", "bullets": ["tracker.sync"] }]
+}
